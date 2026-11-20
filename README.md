@@ -4,6 +4,18 @@ A full-screen weather display drawn like an 80s vector arcade game: every map li
 line segment on black. The rain front moves across the map as hatched outlines from the radar loop; the side panels
 show current conditions, the next 48 hours, tides and the outlook.
 
+| | |
+|---|---|
+| ![Paris, green phosphor](docs/gifs/polywx-paris-green.gif) | ![London, full colour](docs/gifs/polywx-london-color.gif) |
+| Paris, green phosphor | London, full colour |
+| ![San Francisco, amber](docs/gifs/polywx-sf-amber.gif) | ![Seattle, white](docs/gifs/polywx-seattle-white.gif) |
+| San Francisco, amber | Seattle, white |
+| ![Tokyo, blue](docs/gifs/polywx-tokyo-blue.gif) | |
+| Tokyo, blue | |
+
+Each GIF is one pass of the 2-hour radar loop, saved by polywx itself (`g`). Light rain is outlined with a wide slant
+hatch, moderate with a counter-slant, heavy with a crosshatch; aircraft, spacecraft and earthquakes sit on top.
+
 polywx is the 3D sibling of [wxterm](https://github.com/jdoscher/wxterm). It draws nothing it fetches itself except
 terrain: all weather comes from wxterm's collector containers (one per location), which this app reads through a small
 local server.
