@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>polywx</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": {
+    "three": "./vendor/three/build/three.module.js",
+    "three/addons/": "./vendor/three/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="mapwin"><div id="scene"></div><div id="labels"></div></div>
+<svg id="hud" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+  <g id="hud-top"></g>
+  <g id="hud-main"></g>
+  <g id="hud-radar"></g>
+  <g id="hud-layers"></g>
+</svg>
+<div id="error" class="error" hidden></div>
+<div id="toast" class="toast" hidden></div>
+<svg width="0" height="0" style="position:absolute"><filter id="theme" color-interpolation-filters="sRGB"><feColorMatrix id="theme-matrix" type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 1 0"/></filter></svg>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

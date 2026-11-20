@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+.env.*
+!.env.example
+data/
+logs/
+*.log
+*.db
+*.db-*
+*token*.json
+
+# polywx
+__pycache__/
+*.pyc
+.pytest_cache/

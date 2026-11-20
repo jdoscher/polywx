@@ -1,0 +1,27 @@
+/* Lines are drawn as vectors (js/draw.js, js/hud.js); text is Share Tech Mono. The map is clipped to #mapwin. */
+@font-face { font-family: "ShareTechMono"; font-weight: 400; src: url(fonts/ShareTechMono-400.woff2) format("woff2"); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: #000; cursor: none; }
+
+#mapwin { position: fixed; overflow: hidden; }
+#scene, #labels { position: absolute; inset: 0; }
+#labels { pointer-events: none; }
+#hud { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
+
+/* map labels (CSS2D), offset right of the marker; tiers: towns normal, home bright white, rings dim */
+.lbl { padding-left: 10px; font: 16px ShareTechMono, monospace; color: #a9c4cc; white-space: nowrap; text-transform: uppercase;
+  text-shadow: 0 0 3px #000, 0 0 3px #000; }
+.lbl.home { color: #ffffff; }
+.lbl.ring { color: #2f7a8f; font-size: 13px; padding-left: 4px; }
+.lbl.motion { color: #ffffff; }
+.lbl.air { color: #a9c4cc; font-size: 13px; }
+.lbl.space { color: #5f86ff; font-size: 13px; }
+.lbl.crew { color: #ffffff; }
+.lbl.aprs { color: #5f86ff; font-size: 13px; }
+.lbl.hazard { color: #ff44ff; font-size: 13px; }
+.lbl.hazard.dim { color: #9a3a9a; }
+
+.error { position: fixed; z-index: 9; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 18px 26px;
+  border: 1px solid #ff3d6e; color: #ff3d6e; background: #000; font: 18px monospace; max-width: 60vw; }
+.toast { position: fixed; z-index: 9; right: 24px; bottom: 80px; padding: 8px 14px; border: 1px solid #33ff66; color: #33ff66;
+  background: #000; font: 16px ShareTechMono, monospace; text-transform: uppercase; }
