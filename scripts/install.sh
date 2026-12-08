@@ -94,6 +94,15 @@ EOF
   as_user gio set "$desk/polywx.desktop" metadata::trusted true 2>/dev/null || true
   echo "autostart: $home/.config/autostart/polywx.desktop"
 fi
+# After resume the page reloads itself when it notices the clock jump; if it is too frozen to notice, this hook
+# relaunches the window a minute later (scripts/wake-check.sh leaves a window the user closed alone).
+install -d /usr/lib/systemd/system-sleep
+cat > /usr/lib/systemd/system-sleep/polywx <<EOF
+#!/bin/sh
+[ "\$1" = post ] && systemd-run --no-block --collect --on-active=60 /usr/bin/bash $DIR/scripts/wake-check.sh >/dev/null 2>&1
+exit 0
+EOF
+chmod 755 /usr/lib/systemd/system-sleep/polywx
 sleep 1
 systemctl --no-pager --lines=0 status polywx | head -3
 ln -sf "$DIR/scripts/polywxctl.sh" /usr/local/bin/polywxctl

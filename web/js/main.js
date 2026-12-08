@@ -292,4 +292,19 @@ async function start() {
   }
 }
 
-start().catch((e) => showError(`polywx: ${e.message || e}`));
+// After suspend every timer and in-flight fetch is stale (fetches made during the wake fail with "failed to fetch"):
+// a jump in the wall clock between ticks means the machine slept, so start over with a reload.
+// A failed start (server not up yet) also retries instead of leaving the error on screen.
+if (!DETACHED) {
+  let beat = Date.now();
+  setInterval(() => {
+    const now = Date.now();
+    if (now - beat > 60e3) window.location.reload();
+    beat = now;
+  }, 5e3);
+}
+
+start().catch((e) => {
+  showError(`polywx: ${e.message || e}`);
+  if (!DETACHED) setTimeout(() => window.location.reload(), 30e3);
+});
